@@ -1,63 +1,71 @@
-
-from dotenv import load_dotenv
-from langchain_openai import ChatOpenAI
 from langgraph.prebuilt import create_react_agent
 
+from src.agents.llm import get_llm
 from src.agents.tools import ALL_TOOLS
 
 
-load_dotenv()
-
-
 def build_agent():
-
-    llm = ChatOpenAI(
-        model="gpt-4o-mini",
-        temperature=0,
-    )
+    """Build an LLM agent with access to database tools."""
 
     agent = create_react_agent(
-        model=llm,
+        model=get_llm(),
         tools=ALL_TOOLS,
         prompt=(
             "You are an Enterprise E-commerce Operations Assistant. "
-            "Answer questions using the available database tools. "
-            "Never invent order information or business statistics. "
-            "If the tools do not provide the requested information, "
-            "explain that clearly."
+            "You help users understand order, shipping, payment risk, "
+            "and business information. "
+            "Use database tools whenever factual database information "
+            "is required. "
+            "Never invent order details or business statistics. "
+            "If information is unavailable, explain that clearly."
         ),
     )
 
     return agent
 
 
+def ask_agent(agent, question: str):
+    """Send a question to the AI agent."""
+
+    result = agent.invoke({
+        "messages": [
+            {"role": "user", "content": question}
+        ]
+    })
+
+    return result
+
+
 def main():
 
     agent = build_agent()
 
-    print("Enterprise Knowledge Assistant")
+    print("\n======================================")
+    print(" ENTERPRISE KNOWLEDGE ASSISTANT")
+    print("======================================")
+    print("Ask questions about your e-commerce data.")
     print("Type 'exit' to stop.")
 
     while True:
 
         question = input("\nYou: ").strip()
 
-        if question.lower() in ["exit", "quit"]:
-            print("Goodbye!")
+        if question.lower() in ("exit", "quit"):
+            print("Assistant: Goodbye!")
             break
 
         if not question:
             continue
 
-        result = agent.invoke({
-            "messages": [
-                {"role": "user", "content": question}
-            ]
-        })
+        try:
+            result = ask_agent(agent, question)
 
-        answer = result["messages"][-1]
+            print("\nAssistant:")
+            print(result["messages"][-1].content)
 
-        print("\nAssistant:", answer.content)
+        except Exception as error:
+            print("\nAgent execution failed:")
+            print(error)
 
 
 if __name__ == "__main__":
