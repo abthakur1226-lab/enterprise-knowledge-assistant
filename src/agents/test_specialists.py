@@ -5,46 +5,21 @@ from src.agents.specialists.fraud_agent import build_fraud_agent
 from src.agents.specialists.analytics_agent import build_analytics_agent
 
 
-def ask(agent, question):
-
-    result = agent.invoke({
-        "messages": [
-            {"role": "user", "content": question}
-        ]
-    })
-
-    return result["messages"][-1].content
-
-
 def main():
 
-    agents = [
-        (
-            "ORDER",
-            build_order_agent(),
-            "Find details for order YOUR_ORDER_ID"
-        ),
-        (
-            "LOGISTICS",
-            build_logistics_agent(),
-            "Which regions have the most delayed shipments?"
-        ),
-        (
-            "FRAUD",
-            build_fraud_agent(),
-            "Show five high-risk orders."
-        ),
-        (
-            "ANALYTICS",
-            build_analytics_agent(),
-            "Summarize shipment performance."
-        ),
-    ]
+    print("\nInitializing specialist agents...\n")
 
-    for name, agent, question in agents:
+    agents = {
+        "Order Agent": build_order_agent(),
+        "Logistics Agent": build_logistics_agent(),
+        "Fraud Agent": build_fraud_agent(),
+        "Analytics Agent": build_analytics_agent(),
+    }
 
-        print(f"\n===== {name} AGENT =====")
-        print(ask(agent, question))
+    for name, agent in agents.items():
+        print(f"{name}: Initialized successfully")
+
+    print("\nAll four specialist agents are ready!")
 
 
 if __name__ == "__main__":

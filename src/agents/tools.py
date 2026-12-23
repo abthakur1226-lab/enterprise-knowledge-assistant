@@ -106,6 +106,22 @@ def get_delayed_shipments_by_region() -> str:
 
 
 @tool
+def get_delayed_shipments_total() -> str:
+    """Get the exact total number of delayed shipments from the database."""
+
+    query = """
+        SELECT COUNT(*)
+        FROM orders
+        WHERE shipment_status = 'Delayed'
+    """
+
+    rows = execute_query(query)
+    total = rows[0][0]
+
+    return f"Total delayed shipments: {total}"
+
+
+@tool
 def get_high_risk_orders(limit: int = 10) -> str:
     """Get orders with high payment risk scores, highest risk first."""
 
@@ -143,5 +159,6 @@ ALL_TOOLS = [
     get_shipment_summary,
     get_order_details,
     get_delayed_shipments_by_region,
+    get_delayed_shipments_total,
     get_high_risk_orders,
 ]

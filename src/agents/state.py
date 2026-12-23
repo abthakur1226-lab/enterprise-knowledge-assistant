@@ -1,8 +1,10 @@
-
 from typing import TypedDict
 
 
 class AgentState(TypedDict):
-    question: str
-    selected_agent: str
-    answer: str
+    """Shared state used by all agents."""
+
+    messages: list
+    next_agent: str
+    user_question: str
+    specialist_response: str

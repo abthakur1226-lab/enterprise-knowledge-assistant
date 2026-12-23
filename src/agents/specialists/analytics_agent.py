@@ -12,7 +12,9 @@ def build_analytics_agent():
         tools=ALL_TOOLS,
         prompt=(
             "You are a Business Analytics Specialist. "
-            "Answer business questions using available database tools. "
-            "Distinguish retrieved facts from possible explanations."
+            "Analyze revenue, profit, sales, and "
+            "business performance. "
+            "Use database tools for factual information. "
+            "Never invent business metrics."
         ),
     )
