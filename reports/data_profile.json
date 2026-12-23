@@ -1,0 +1,170 @@
+{
+    "file_name": "ecommerce_multiagent_ops_25k.csv",
+    "total_rows": 25000,
+    "total_columns": 28,
+    "duplicate_rows": 0,
+    "columns": {
+        "order_id": {
+            "data_type": "str",
+            "missing_values": 0,
+            "unique_values": 25000
+        },
+        "order_timestamp": {
+            "data_type": "str",
+            "missing_values": 0,
+            "unique_values": 24996
+        },
+        "customer_id": {
+            "data_type": "str",
+            "missing_values": 0,
+            "unique_values": 6360
+        },
+        "customer_tier": {
+            "data_type": "str",
+            "missing_values": 0,
+            "unique_values": 4
+        },
+        "region": {
+            "data_type": "str",
+            "missing_values": 0,
+            "unique_values": 5
+        },
+        "country": {
+            "data_type": "str",
+            "missing_values": 0,
+            "unique_values": 17
+        },
+        "sales_channel": {
+            "data_type": "str",
+            "missing_values": 0,
+            "unique_values": 4
+        },
+        "sku_id": {
+            "data_type": "str",
+            "missing_values": 0,
+            "unique_values": 270
+        },
+        "product_category": {
+            "data_type": "str",
+            "missing_values": 0,
+            "unique_values": 6
+        },
+        "unit_cost_usd": {
+            "data_type": "float64",
+            "missing_values": 0,
+            "unique_values": 15254
+        },
+        "unit_price_usd": {
+            "data_type": "float64",
+            "missing_values": 0,
+            "unique_values": 17809
+        },
+        "quantity": {
+            "data_type": "int64",
+            "missing_values": 0,
+            "unique_values": 11
+        },
+        "discount_pct": {
+            "data_type": "float64",
+            "missing_values": 0,
+            "unique_values": 25
+        },
+        "shipping_cost_usd": {
+            "data_type": "float64",
+            "missing_values": 0,
+            "unique_values": 3397
+        },
+        "gross_revenue_usd": {
+            "data_type": "float64",
+            "missing_values": 0,
+            "unique_values": 21209
+        },
+        "net_profit_usd": {
+            "data_type": "float64",
+            "missing_values": 0,
+            "unique_values": 17360
+        },
+        "warehouse_id": {
+            "data_type": "str",
+            "missing_values": 0,
+            "unique_values": 5
+        },
+        "carrier": {
+            "data_type": "str",
+            "missing_values": 0,
+            "unique_values": 5
+        },
+        "promised_delivery_days": {
+            "data_type": "int64",
+            "missing_values": 0,
+            "unique_values": 5
+        },
+        "actual_delivery_days": {
+            "data_type": "float64",
+            "missing_values": 296,
+            "unique_values": 21
+        },
+        "shipment_status": {
+            "data_type": "str",
+            "missing_values": 0,
+            "unique_values": 5
+        },
+        "return_reason": {
+            "data_type": "str",
+            "missing_values": 22985,
+            "unique_values": 6
+        },
+        "payment_method": {
+            "data_type": "str",
+            "missing_values": 0,
+            "unique_values": 6
+        },
+        "payment_risk_score": {
+            "data_type": "float64",
+            "missing_values": 0,
+            "unique_values": 696
+        },
+        "is_chargeback": {
+            "data_type": "int64",
+            "missing_values": 0,
+            "unique_values": 2
+        },
+        "support_ticket_opened": {
+            "data_type": "int64",
+            "missing_values": 0,
+            "unique_values": 2
+        },
+        "csat_score": {
+            "data_type": "float64",
+            "missing_values": 15777,
+            "unique_values": 5
+        },
+        "customer_feedback_text": {
+            "data_type": "str",
+            "missing_values": 18816,
+            "unique_values": 20
+        }
+    },
+    "date_range": {
+        "start": "2025-01-01 00:00:52",
+        "end": "2026-11-29 23:36:54"
+    },
+    "business_entities": {
+        "unique_orders": 25000,
+        "unique_customers": 6360,
+        "unique_skus": 270,
+        "unique_countries": 17
+    },
+    "shipment_distribution": {
+        "Delivered": 20445,
+        "Delayed": 2244,
+        "Returned": 2015,
+        "Lost": 217,
+        "In Transit": 79
+    },
+    "financial_summary": {
+        "average_unit_price": 192.22,
+        "average_net_profit": 220.92,
+        "total_gross_revenue": 19592095.43
+    }
+}
